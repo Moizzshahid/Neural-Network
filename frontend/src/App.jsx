@@ -21,9 +21,10 @@ function forward(model, x) {
   const h=model.b1.map((b,j)=>Math.tanh(x[0]*model.w1[0][j]+x[1]*model.w1[1][j]+b));
   return sigmoid(h.reduce((sum,v,j)=>sum+v*model.w2[j][0],model.b2[0]));
 }
-function trainLocal(dataset, epochs, hidden, rate, onProgress) {
+async function trainLocal(dataset, epochs, hidden, rate, onProgress, isCancelled) {
   const data=DATASETS[dataset].points, model=makeModel(hidden), history=[];
   for(let epoch=1;epoch<=epochs;epoch++){
+    if(isCancelled()) return null;
     for(const [a,b,target] of data){
       const x=[a,b], h=model.b1.map((v,j)=>Math.tanh(x[0]*model.w1[0][j]+x[1]*model.w1[1][j]+v));
       const p=sigmoid(h.reduce((sum,v,j)=>sum+v*model.w2[j][0],model.b2[0]));
@@ -37,8 +38,9 @@ function trainLocal(dataset, epochs, hidden, rate, onProgress) {
       const loss=data.reduce((sum,[a,b,y])=>{const p=Math.max(1e-8,Math.min(1-1e-8,forward(model,[a,b])));return sum-(y*Math.log(p)+(1-y)*Math.log(1-p));},0)/data.length;
       const accuracy=data.filter(([a,b,y])=>(forward(model,[a,b])>=.5)===!!y).length/data.length;
       history.push({epoch,loss,accuracy});
-      if(epoch%Math.max(1,Math.floor(epochs/12))===0) onProgress?.(epoch,epochs,loss,accuracy);
+      onProgress?.(epoch,epochs,loss,accuracy);
     }
+    if(epoch%25===0) await new Promise(resolve=>setTimeout(resolve,0));
   }
   return {model,history,predictions:data.map(([a,b])=>forward(model,[a,b]))};
 }
@@ -78,9 +80,8 @@ export default function App(){
         if(!response.ok) throw new Error("Training API returned an error.");
         const result=await response.json();setHistory(result.history);setPredictions(result.predictions);setModel(result.model);setProgress(100);
       }else{
-        await new Promise(resolve=>setTimeout(resolve,30));
-        const result=trainLocal(dataset,epochs,hidden,rate,(epoch,total,loss,accuracy)=>{if(!cancel.current){setProgress(Math.round(epoch/total*100));setHistory(h=>[...h,{epoch,loss,accuracy}]);}});
-        if(!cancel.current){setPredictions(result.predictions);setModel(result.model);setProgress(100);}
+        const result=await trainLocal(dataset,epochs,hidden,rate,(epoch,total,loss,accuracy)=>{if(!cancel.current){setProgress(Math.round(epoch/total*100));setHistory(h=>[...h,{epoch,loss,accuracy}]);}},()=>cancel.current);
+        if(result && !cancel.current){setPredictions(result.predictions);setModel(result.model);setProgress(100);}
       }
     }catch(e){setError(e.message||"Could not complete training.");}
     setRunning(false);
