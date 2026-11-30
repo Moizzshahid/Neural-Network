@@ -1,28 +1,10 @@
-# Neural Lab
+# NeuralNote
 
-An open, hands-on neural network laboratory. Learn how neural networks work by building, training, and inspecting them — starting with a NumPy implementation written from scratch.
+A small, real neural network you can train in your browser — with a short lesson explaining what happens at each step.
 
-## What is included
+## Try it
 
-- **Interactive web workspace** built with React + Vite.
-- **From-scratch neural network engine** in Python/NumPy: dense layers, tanh hidden activation, sigmoid output, softmax utility, cross-entropy, backpropagation, mini-batches, and SGD.
-- **Live XOR experiment** in the browser so the core experience works immediately without a backend.
-- **FastAPI service** for running training jobs through the Python engine.
-- **Network inspector** showing layers, parameters, and training metrics.
-- **Experiment controls** for epochs, learning rate, hidden units, and batch size.
-
-> This is an educational research project, not a general-purpose AI model. Image, handwriting, and text recognition are planned extensions; they are not represented as completed features.
-
-## Project structure
-
-```
-frontend/       React web application
-backend/        FastAPI + NumPy neural engine
-```
-
-## Run the web app
-
-Requirements: Node.js 18+
+Open the deployed app or run the frontend locally:
 
 ```bash
 cd frontend
@@ -30,54 +12,40 @@ npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite (usually http://localhost:5173).
+No backend, API key, account, or dataset download is required for the first experiment.
 
-The browser playground includes a self-contained XOR trainer, so you can explore training without setting up Python.
+## What the experiment does
 
-## Run the Python engine
+NeuralNote trains a fully connected **2–4–1 neural network** from randomly initialized weights and biases. It learns the XOR task from four examples:
 
-Requirements: Python 3.10+
+| Input A | Input B | Expected output |
+|---:|---:|---:|
+| 0 | 0 | 0 |
+| 0 | 1 | 1 |
+| 1 | 0 | 1 |
+| 1 | 1 | 0 |
 
-```bash
-cd backend
-python -m venv .venv
-# Windows:
-.venv\Scripts\activate
-# macOS/Linux:
-source .venv/bin/activate
-pip install -r requirements.txt
-uvicorn app.main:app --reload
-```
+The browser implementation calculates the forward pass, tanh/sigmoid activations, binary cross-entropy loss, gradients, backpropagation, and gradient-descent weight updates directly in JavaScript. It does not use a pre-trained model or a machine-learning library.
 
-API documentation: http://127.0.0.1:8000/docs
+After training, change the two input bits and see the network's prediction from its learned parameters. The loss curve shows how its error changes during training.
 
-Set `VITE_API_URL=http://127.0.0.1:8000` in `frontend/.env` to connect the web app to the Python API.
+## Learn the core ideas
 
-## API
+1. **Forward pass** — inputs move through weighted connections and neuron biases.
+2. **Loss** — the prediction is compared with the expected answer.
+3. **Backpropagation** — gradients show how to adjust weights to reduce the loss.
 
-- `GET /health` — service status
-- `GET /api/info` — engine capabilities
-- `POST /api/train` — train a dense network on a supported toy dataset
-- `POST /api/predict` — run inference with a supplied trained model payload
+## Project structure
 
-## Deployment
+- `frontend/` — minimal interactive lesson and from-scratch browser trainer.
+- `backend/` — optional Python/NumPy implementation and FastAPI endpoints for further study.
 
-- Deploy `frontend` as a Vercel project with **Root Directory** set to `frontend`.
-- Deploy `backend` to a Python ASGI host that supports FastAPI. Set `CORS_ORIGINS` to your frontend origin and configure `VITE_API_URL` in Vercel.
+## Important scope
 
-## Roadmap
-
-1. [x] Dense neural network from scratch (NumPy)
-2. [x] XOR learning experiment
-3. [x] Interactive training dashboard and metrics
-4. [ ] Dataset upload and preprocessing
-5. [ ] MNIST handwriting recognition
-6. [ ] Convolutional neural networks
-7. [ ] Text classification and sequence models
-8. [ ] Experiment persistence and model export
+This is a small educational neural network, not a general AI assistant. It learns one tiny logical task (XOR). It does not recognize arbitrary images, handwriting, or understand natural language.
 
 ## Principles
 
-- Explain the mechanics; don't hide them behind a black box.
-- Start small, validate the mathematics, then scale up.
-- Never label simulated or planned capabilities as completed.
+- Show the real calculations; don't fake results.
+- Explain each idea in plain language.
+- Keep the first experiment small enough to understand.
