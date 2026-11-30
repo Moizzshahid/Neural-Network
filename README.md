@@ -5,7 +5,7 @@ An open, hands-on neural network laboratory. Learn how neural networks work by b
 ## What is included
 
 - **Interactive web workspace** built with React + Vite.
-- **From-scratch neural network engine** in Python/NumPy: dense layers, ReLU, sigmoid, softmax, cross-entropy, backpropagation, mini-batches, and SGD.
+- **From-scratch neural network engine** in Python/NumPy: dense layers, tanh hidden activation, sigmoid output, softmax utility, cross-entropy, backpropagation, mini-batches, and SGD.
 - **Live XOR experiment** in the browser so the core experience works immediately without a backend.
 - **FastAPI service** for running training jobs through the Python engine.
 - **Network inspector** showing layers, parameters, and training metrics.
