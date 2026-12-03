@@ -1,51 +1,41 @@
-# NeuralNote
+# Neural Lab
 
-A small, real neural network you can train in your browser — with a short lesson explaining what happens at each step.
+An interactive, browser-based neural network laboratory for learning and experimenting with real machine learning mechanics.
 
-## Try it
+## What works
 
-Open the deployed app or run the frontend locally:
+- Multilayer perceptron (MLP) implemented directly in JavaScript.
+- Real forward propagation, softmax output, cross-entropy loss, backpropagation and gradient updates.
+- Adam and SGD with momentum optimizers.
+- XOR, concentric circles, interleaving spirals and Gaussian-cluster classification datasets.
+- Configurable hidden-layer architecture, learning rate, epochs, batch size and train/validation split.
+- Live training and validation metrics, loss chart, decision-surface visualization and inference playground.
+- Export model parameters as JSON.
+- All training runs locally in the browser. No account, API key, backend or paid service is required.
 
-```bash
-cd frontend
-npm install
-npm run dev
-```
+## Run locally
 
-No backend, API key, account, or dataset download is required for the first experiment.
+Requirements: Node.js 18 or newer.
 
-## What the experiment does
+    cd frontend
+    npm install
+    npm run dev
 
-NeuralNote trains a fully connected **2–4–1 neural network** from randomly initialized weights and biases. It learns the XOR task from four examples:
+## Build
 
-| Input A | Input B | Expected output |
-|---:|---:|---:|
-| 0 | 0 | 0 |
-| 0 | 1 | 1 |
-| 1 | 0 | 1 |
-| 1 | 1 | 0 |
+    npm run build
+    npm run preview
 
-The browser implementation calculates the forward pass, tanh/sigmoid activations, binary cross-entropy loss, gradients, backpropagation, and gradient-descent weight updates directly in JavaScript. It does not use a pre-trained model or a machine-learning library.
+## Mathematics
 
-After training, change the two input bits and see the network's prediction from its learned parameters. The loss curve shows how its error changes during training.
+For a layer, the forward pass computes z = Wa + b, followed by a nonlinear activation. The output layer uses softmax. Classification loss is categorical cross-entropy. Backpropagation applies the chain rule to compute parameter gradients. Adam or momentum SGD updates the weights and biases.
 
-## Learn the core ideas
+## Scope and limitations
 
-1. **Forward pass** — inputs move through weighted connections and neuron biases.
-2. **Loss** — the prediction is compared with the expected answer.
-3. **Backpropagation** — gradients show how to adjust weights to reduce the loss.
+This is a real, educational MLP for two-dimensional classification. It is not a pre-trained AI model, image recognizer, handwriting recognizer, or language model. It does not claim to provide CNN, transformer, GPU, or large-scale research training. Those are distinct architectures and future research milestones.
 
-## Project structure
+The synthetic datasets are generated in the browser. The validation split is held out from gradient updates, but on the tiny XOR dataset it is necessarily very small.
 
-- `frontend/` — minimal interactive lesson and from-scratch browser trainer.
-- `backend/` — optional Python/NumPy implementation and FastAPI endpoints for further study.
+## Deployment
 
-## Important scope
-
-This is a small educational neural network, not a general AI assistant. It learns one tiny logical task (XOR). It does not recognize arbitrary images, handwriting, or understand natural language.
-
-## Principles
-
-- Show the real calculations; don't fake results.
-- Explain each idea in plain language.
-- Keep the first experiment small enough to understand.
+The frontend is a Vite application. Deploy the frontend directory as the Vercel root directory.
