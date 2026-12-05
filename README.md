@@ -1,41 +1,50 @@
-# Neural Lab
+# Neural Lab — User-Trained Vision Playground
 
-An interactive, browser-based neural network laboratory for learning and experimenting with real machine learning mechanics.
+A browser-based, from-scratch educational neural network. You create the labels, draw the examples, save the dataset, and explicitly train the model.
 
-## What works
+## What this rebuild changes
 
-- Multilayer perceptron (MLP) implemented directly in JavaScript.
-- Real forward propagation, softmax output, cross-entropy loss, backpropagation and gradient updates.
-- Adam and SGD with momentum optimizers.
-- XOR, concentric circles, interleaving spirals and Gaussian-cluster classification datasets.
-- Configurable hidden-layer architecture, learning rate, epochs, batch size and train/validation split.
-- Live training and validation metrics, loss chart, decision-surface visualization and inference playground.
-- Export model parameters as JSON.
-- All training runs locally in the browser. No account, API key, backend or paid service is required.
+- Removes the previous synthetic-dataset experiment and the old auto-trained shape demo.
+- Starts with an untrained model and an empty dataset.
+- No pretrained weights, generated training images, random initialization, random shuffling, external AI API, or hidden dataset.
+- Deterministic weight initialization and fixed example order make the same dataset and settings reproducible.
+- You can add your own classes, draw and label examples, delete examples, export/import the dataset, and start/stop training yourself.
+- Training uses a JavaScript multilayer perceptron (784 input pixels → configurable hidden layer → one output per class).
+- Includes image centering/cropping, 28×28 grayscale preprocessing, forward propagation, softmax, cross-entropy, backpropagation, gradient descent, loss history, and a live network inspector.
+
+## Train it
+
+1. Open the Drawing Lab.
+2. Choose a class (or create your own).
+3. Draw one example and press **Save example**.
+4. Repeat until every class has at least two saved examples. Use varied drawings.
+5. Set epochs, learning rate, and hidden neurons.
+6. Press **Train model**. Nothing trains before this action.
+7. Draw in the test board and press **Run prediction**.
+
+The model trains on the examples currently saved in the browser. Changing the dataset invalidates the trained model; train again after changing it.
 
 ## Run locally
 
 Requirements: Node.js 18 or newer.
 
-    cd frontend
-    npm install
-    npm run dev
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-## Build
+Build:
 
-    npm run build
-    npm run preview
+```bash
+npm run build
+npm run preview
+```
 
-## Mathematics
+Deploy the `frontend` directory as the Vercel root directory.
 
-For a layer, the forward pass computes z = Wa + b, followed by a nonlinear activation. The output layer uses softmax. Classification loss is categorical cross-entropy. Backpropagation applies the chain rule to compute parameter gradients. Adam or momentum SGD updates the weights and biases.
+## Technical scope and honesty
 
-## Scope and limitations
+This is a small educational MLP classifier, not a production-grade vision model or general-purpose object recognizer. It learns only from the drawings you provide. A tiny personal dataset can overfit and may not recognize new drawing styles. It does not use a CNN, pretrained model, synthetic examples, external API, or hidden data. The network visualization samples visible neurons for display, while the underlying forward and backward passes use the full parameter matrices.
 
-This is a real, educational MLP for two-dimensional classification. It is not a pre-trained AI model, image recognizer, handwriting recognizer, or language model. It does not claim to provide CNN, transformer, GPU, or large-scale research training. Those are distinct architectures and future research milestones.
-
-The synthetic datasets are generated in the browser. The validation split is held out from gradient updates, but on the tiny XOR dataset it is necessarily very small.
-
-## Deployment
-
-The frontend is a Vite application. Deploy the frontend directory as the Vercel root directory.
+Dataset export is JSON. Dataset import validates the expected format and pixel-vector dimensions. The current dataset and trained model are kept in page memory; export your dataset if you want to keep a copy.
