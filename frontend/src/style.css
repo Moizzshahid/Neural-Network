@@ -49,3 +49,10 @@ footer{border-color:#29352b;color:#879785;font-size:7px;letter-spacing:1.1px}
 @media(max-width:1100px){.hero-art{right:2%;opacity:.75}.hero-copy{max-width:520px}.hero p{max-width:390px}}
 @media(max-width:760px){.hero{min-height:330px}.hero-art{right:-100px;width:330px;height:260px;opacity:.32}.hero-state{position:relative;right:auto;bottom:auto;margin-top:22px}.hero-copy{max-width:100%}h1{font-size:52px}.hero-meta{gap:12px;font-size:7px}.section{padding-top:29px}}
 @media(max-width:420px){h1{font-size:43px;letter-spacing:-2.8px}.hero-art{right:-160px}.hero-meta{gap:8px}.hero-meta span{font-size:6px}.panel{box-shadow:none}}
+
+/* Dataset coverage and training lock clarity */
+.dataset-note small{display:block;line-height:1.7;overflow-wrap:anywhere;color:#c5d9a8}
+#train:disabled{opacity:.42;cursor:not-allowed;filter:saturate(.55)}
+#train:disabled:hover{transform:none;filter:saturate(.55)}
+#trainStatus{color:#c5d9a8}
+.class-item small{font-family:var(--mono);font-size:8px}
